@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/tanstack-react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 import { CommonHeader } from './CommonHeader';
 
@@ -16,6 +16,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const WithLogout: Story = {
+  args: { onLogout: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'メニューを開く' }),
+    );
+    await userEvent.click(canvas.getByRole('button', { name: /ログアウト/ }));
+    await expect(args.onLogout).toHaveBeenCalledTimes(1);
+  },
+};
 
 export const MenuOpened: Story = {
   play: async ({ canvasElement }) => {

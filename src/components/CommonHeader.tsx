@@ -24,9 +24,10 @@ const DefaultLink = ({ to, children, ...props }: HeaderLinkProps) => (
 
 type HeaderProps = {
   LinkComponent?: ComponentType<HeaderLinkProps>;
+  onLogout?: () => void;
 };
 
-export function CommonHeader({ LinkComponent = DefaultLink }: HeaderProps) {
+export function CommonHeader({ LinkComponent = DefaultLink, onLogout }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -70,6 +71,19 @@ export function CommonHeader({ LinkComponent = DefaultLink }: HeaderProps) {
               <span className={styles.chevron}>&#8250;</span>
             </LinkComponent>
           ))}
+          {onLogout && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                onLogout();
+              }}
+              className={`${styles.navLink} ${styles.logoutLink}`}
+            >
+              ログアウト
+              <span className={styles.chevron}>&#8250;</span>
+            </button>
+          )}
         </nav>
       </div>
     </>
